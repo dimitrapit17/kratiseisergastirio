@@ -189,6 +189,39 @@ def create_booking():
 
 # ---------- Σφάλματα ----------
 
+@app.put("/api/bookings/<code>")
+def update_booking(code):
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Τα στοιχεία πρέπει να σταλούν ως JSON."}), 400
+
+    email = str(data.get("email", "")).strip()
+    d = str(data.get("date", "")).strip()
+    t = str(data.get("time", "")).strip()
+
+    if not EMAIL_RE.match(email) or len(email) > 254:
+        return jsonify({"error": "Γράψτε ένα έγκυρο email, π.χ. it2xxxx@hua.gr."}), 400
+    error = check_date_time(d, t)
+    if error:
+        return jsonify({"error": error}), 400
+
+    with get_db() as db:
+        row = db.execute("SELECT email FROM bookings WHERE code = ?", (code,)).fetchone()
+        if row is None:
+            return jsonify({"error": "Δεν βρέθηκε κράτηση με αυτόν τον κωδικό."}), 404
+        if row["email"].lower() != email.lower():
+            return jsonify({"error": "Το email δεν αντιστοιχεί σε αυτή την κράτηση."}), 403
+
+        try:
+            db.execute(
+                "UPDATE bookings SET date = ?, time = ? WHERE code = ?",
+                (d, t, code),
+            )
+        except sqlite3.IntegrityError:
+            return jsonify({"error": "Η αίθουσα είναι ήδη κρατημένη τη συγκεκριμένη ημέρα και ώρα."}), 409
+
+    return jsonify({"message": "Η κράτηση ενημερώθηκε επιτυχώς."}), 200
+
 @app.errorhandler(404)
 def not_found(e):
     if request.path.startswith("/api/"):

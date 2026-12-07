@@ -46,6 +46,42 @@
       <p id="minima-pinaka" class="minima" role="status"></p>
     </section>
 
+    <section class="panel" aria-labelledby="titlos-allagis">
+      <h2 id="titlos-allagis">Αλλαγή ημέρας ή ώρας</h2>
+      <form id="forma-allagis" novalidate>
+        <div class="pedio">
+          <label for="allagi-kodikos">Κωδικός κράτησης</label>
+          <input id="allagi-kodikos" name="code" type="text" placeholder="π.χ. ΚΡ-4821" required>
+        </div>
+
+        <div class="pedio">
+          <label for="allagi-email">Email</label>
+          <input id="allagi-email" name="email" type="email" placeholder="π.χ. it2xxxx@hua.gr" required>
+        </div>
+
+        <div class="pedio">
+          <label for="allagi-imera">Νέα ημερομηνία</label>
+          <input id="allagi-imera" name="date" type="date" required>
+        </div>
+
+        <div class="pedio">
+          <label for="allagi-ora">Νέα ώρα</label>
+          <select id="allagi-ora" name="time">
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="12:00">12:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+          </select>
+        </div>
+
+        <button class="koumpi" type="submit">Αλλαγή κράτησης</button>
+        <p id="minima-allagis" class="minima" role="status"></p>
+      </form>
+    </section>
   </main>
 
   <footer class="ypo">
